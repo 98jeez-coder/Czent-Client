@@ -26,6 +26,9 @@ fn update_prompt(version: &str) -> Prompt<UpdateAnswer> {
     .dismiss(t("oneclient.updater.prompt.not_now"))
 }
 
+// Czent Client: keep upstream updates disabled until our own updater is ready.
+const UPDATES_ENABLED: bool = false;
+
 const PROGRESS_STEP: u64 = 256 * 1024;
 
 pub fn spawn_update_check(auto_install: bool, events: EventBus) {
