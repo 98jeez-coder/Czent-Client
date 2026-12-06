@@ -2,10 +2,8 @@ name: OneClient Nightly (Unsigned)
 
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
-
+  
 concurrency:
   group: oneclient-nightly-${{ github.ref }}
   cancel-in-progress: true
