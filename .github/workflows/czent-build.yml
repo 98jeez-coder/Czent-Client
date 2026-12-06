@@ -42,3 +42,30 @@ jobs:
           path: target/release/oneclient_app
           if-no-files-found: error
           retention-days: 7
+  build-windows:
+    name: Build Windows launcher
+    runs-on: windows-2022
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+
+      - name: Setup Rust
+        uses: ./.github/actions/setup-rust
+        with:
+          restore-cache: true
+          save-cache: false
+          cache-namespace: czent-build-check-windows
+
+      - name: Build Czent Client
+        run: cargo build --release --bin oneclient_app
+
+      - name: Upload Windows build
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: czent-client-windows
+          path: target/release/oneclient_app.exe
+          if-no-files-found: error
+          retention-days: 7
