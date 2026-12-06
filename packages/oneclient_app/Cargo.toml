@@ -1,6 +1,6 @@
 [package]
 name = "oneclient_app"
-description = "OneClient Freya App"
+description = "Czent Client - Minecraft Launcher"
 version = { workspace = true }
 license = { workspace = true }
 edition = { workspace = true }
