@@ -46,9 +46,6 @@ pub fn spawn_update_check(auto_install: bool, events: EventBus) {
 
 /// Debug-only drives the full auto-update UX
 pub fn spawn_simulated_update() {
-
-/// Debug-only drives the full auto-update UX
-pub fn spawn_simulated_update() {
     tokio::spawn(async move {
         if let Err(err) = run_simulated_update().await {
             tracing::warn!("simulated update failed: {err:#}");
