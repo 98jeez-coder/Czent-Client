@@ -35,4 +35,10 @@ jobs:
 
       - name: Build Czent Client
         run: cargo build --release --bin oneclient_app
-
+      - name: Upload Linux build
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: czent-client-linux
+          path: target/release/oneclient_app
+          if-no-files-found: error
+          retention-days: 7
