@@ -1,14 +1,15 @@
+
 {
-  "name": "PolyGlass Dark",
+  "name": "Czent Dark",
   "colors": {
     "light": false,
-    "page": "#11171C",
-    "page_elevated": "#151C22",
-    "card": "#1A2229",
-    "component": "#1A2229",
-    "border": "#FFFFFF1A",
-    "text": "#D5DBFF",
-    "text_secondary": "#757883",
-    "accent": "#2B4BFF"
+    "page": "#080808",
+    "page_elevated": "#101010",
+    "card": "#171717",
+    "component": "#202020",
+    "border": "#F5BD3633",
+    "text": "#FFFFFF",
+    "text_secondary": "#A6A6A6",
+    "accent": "#F5BD36"
   }
 }
