@@ -260,6 +260,7 @@ jobs:
       # silently unless SENTRY_AUTH_TOKEN secret + SENTRY_ORG/SENTRY_PROJECT vars
       # are configured.
       - name: Upload debug symbols to Sentry
+                if: github.repository == 'Polyfrost/OneLauncher'
         shell: bash
         env:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
