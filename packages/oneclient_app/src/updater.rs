@@ -43,8 +43,6 @@ pub fn spawn_update_check(auto_install: bool, events: EventBus) {
         }
     });
 }
-    });
-}
 
 /// Debug-only drives the full auto-update UX
 pub fn spawn_simulated_update() {
