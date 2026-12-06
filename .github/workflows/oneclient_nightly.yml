@@ -354,9 +354,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-  prune-caches:
-    needs: build
-    if: always()
+     if: always() && github.repository == 'Polyfrost/OneLauncher'
     runs-on: ubuntu-latest
     permissions:
       actions: write
