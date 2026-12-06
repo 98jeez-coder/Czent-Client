@@ -1,7 +1,6 @@
-
 name: Czent Client Build Check
 
-on:
+'on:
   workflow_dispatch:
 
 permissions:
