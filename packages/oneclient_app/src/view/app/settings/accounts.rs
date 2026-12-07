@@ -230,7 +230,6 @@ fn hero(
                         .map(error, |el, msg| {
                             el.child(hint_line(IconType::AlertTriangle, msg, colors::danger()))
                         })
-                        
                 ),
         )
         .into_element()
