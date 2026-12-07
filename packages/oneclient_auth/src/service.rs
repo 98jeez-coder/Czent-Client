@@ -542,7 +542,26 @@ mod tests {
             "a signed-out Microsoft account must require sign-in"
         );
     }
-    
+
+#[tokio::test]
+async fn an_offline_account_does_not_require_microsoft_refresh() {
+    let (events, _rx) = EventBus::channel();
+    let service = service(events);
+
+    let account = service
+        .add_offline_account("OfflineUser".to_string())
+        .await
+        .expect("offline account creation");
+
+    let launched = service
+        .account_for_launch(account.id)
+        .await
+        .expect("offline account should not need Microsoft refresh");
+
+    assert_eq!(launched.id, account.id);
+    assert!(launched.is_offline());
+}
+	
 	#[tokio::test]
     async fn refresh_all_skips_signed_out_accounts() {
         let (service, id) = signed_out_service();
