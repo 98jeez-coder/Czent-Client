@@ -386,19 +386,7 @@ impl AuthService {
 
     #[tracing::instrument(level = "debug", skip(self), fields(%id))]
     pub async fn account_for_launch(&self, id: Uuid) -> AuthResult<MinecraftAccount> {
-        let account = match self.renew_token(id, false).await {
-            Ok(account) => account,
-            // A signed-out account still plays under its saved name and uuid
-            // with an empty token like an offline account singleplayer works
-            // and the UI keeps asking for a sign-in
-            Err(AuthError::SessionExpired { username }) => {
-                tracing::info!(%username, "launching signed-out account without a token");
-                self.account_snapshot(id).await?
-            }
-            Err(err) => return Err(err),
-        };
-
-        Ok(account)
+        self.renew_token(id, false).await
     }
 
     #[tracing::instrument(level = "debug", skip_all)]
