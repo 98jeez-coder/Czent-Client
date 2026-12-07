@@ -1,3 +1,4 @@
+
 fn main() {
     #[cfg(windows)]
     {
@@ -5,12 +6,12 @@ fn main() {
         res.set_icon("icons/icon.ico");
 
         let version = env!("CARGO_PKG_VERSION");
-        res.set("CompanyName", "Polyfrost Inc.");
-        res.set("ProductName", "OneClient");
-        res.set("FileDescription", "OneClient");
-        res.set("LegalCopyright", "© 2026 Polyfrost Inc.");
-        res.set("OriginalFilename", "oneclient_app.exe");
-        res.set("InternalName", "oneclient_app");
+        res.set("CompanyName", "Czent");
+        res.set("ProductName", "Czent Client");
+        res.set("FileDescription", "Czent Client");
+        res.set("LegalCopyright", "© 2026 Czent");
+        res.set("OriginalFilename", "CzentClient.exe");
+        res.set("InternalName", "CzentClient");
         res.set("FileVersion", version);
         res.set("ProductVersion", version);
 
