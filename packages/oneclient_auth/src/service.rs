@@ -532,20 +532,18 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn a_signed_out_account_still_launches_without_touching_the_network() {
+    async fn a_signed_out_account_cannot_launch() {
         let (service, id) = signed_out_service();
 
-        let account = service
-            .default_account_for_launch()
-            .await
-            .expect("a signed-out account must still launch")
-            .expect("the only account is the default");
-        assert_eq!(account.id, id);
-        assert!(account.needs_sign_in());
-        assert!(account.access_token.is_empty());
-    }
+        let result = service.account_for_launch(id).await;
 
-    #[tokio::test]
+        assert!(
+            matches!(result, Err(AuthError::SessionExpired { .. })),
+            "a signed-out Microsoft account must require sign-in"
+        );
+    }
+    
+	#[tokio::test]
     async fn refresh_all_skips_signed_out_accounts() {
         let (service, id) = signed_out_service();
 
