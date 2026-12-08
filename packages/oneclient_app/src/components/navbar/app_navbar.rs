@@ -4,6 +4,8 @@ use freya::{
     router::{RouterContext, use_route},
 };
 
+use bytes::Bytes;
+use std::sync::LazyLock;
 use crate::theme::{rounded, text_size};
 use crate::{
     Route,
