@@ -8,7 +8,7 @@ use bytes::Bytes;
 use std::sync::LazyLock;
 use crate::theme::{rounded, text_size};
 use crate::{
-    Route,
+    AppAssets, Route,
     components::{Avatar, HomeStack, Icon, IconType, use_home_stack},
     hooks::{
         settled_or_loading, try_default_account, use_active_cluster_id, use_browser_type,
