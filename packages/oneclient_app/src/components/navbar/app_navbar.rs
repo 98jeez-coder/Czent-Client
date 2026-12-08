@@ -26,6 +26,12 @@ const NAVBAR_SIDE_PADDING_PX: f32 = 40.;
 const NAV_LINK_SPACING_PX: f32 = 36.;
 const COMPACT_LOGO_PX: f32 = 32.;
 
+fn bundled_czent_logo() -> Bytes {
+    static LOGO: LazyLock<Bytes> =
+        LazyLock::new(|| AppAssets::get_bytes("icons/czent-logo.png").unwrap_or_default());
+    LOGO.clone()
+}
+
 #[derive(PartialEq)]
 pub struct Navbar;
 
